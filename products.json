@@ -1,0 +1,82 @@
+[
+  {
+    "id": "w1",
+    "name": "Elegant Floral Anarkali Set",
+    "description": "A beautiful premium cotton handblock floral print Anarkali kurta with matching dupatta and pants. Perfect for festive and semi-formal wear.",
+    "category": "women",
+    "price": 2499,
+    "sizes": ["S", "M", "L", "XL"],
+    "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=800",
+    "tags": ["Festive", "Anarkali", "Cotton"]
+  },
+  {
+    "id": "w2",
+    "name": "Emerald Silk Banarasi Saree",
+    "description": "Rich woven Banarasi silk saree with intricate zari border and matching blouse piece. Handloomed by traditional weavers.",
+    "category": "women",
+    "price": 4899,
+    "sizes": ["Free Size"],
+    "image": "https://images.unsplash.com/photo-1610030470200-a0c5c361e68c?auto=format&fit=crop&q=80&w=800",
+    "tags": ["Wedding", "Silk", "Saree"]
+  },
+  {
+    "id": "w3",
+    "name": "Pastel Pink Linen Kaftan",
+    "description": "Comfortable and chic pastel pink linen kaftan with intricate hand embroidery around the neckline. Lightweight and breezy.",
+    "category": "women",
+    "price": 1899,
+    "sizes": ["M", "L", "XL"],
+    "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=800",
+    "tags": ["Casual", "Linen", "Kaftan"]
+  },
+  {
+    "id": "m1",
+    "name": "Royal Blue Handloom Kurta",
+    "description": "Premium handloom cotton long kurta for men, styled with a mandarin collar and subtle embroidery details. Ideal for traditional gatherings.",
+    "category": "men",
+    "price": 1699,
+    "sizes": ["M", "L", "XL", "XXL"],
+    "image": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&q=80&w=800",
+    "tags": ["Kurta", "Cotton", "Handloom"]
+  },
+  {
+    "id": "m2",
+    "name": "Classic White Linen Nehru Jacket",
+    "description": "Tailored premium linen Nehru jacket in pristine white. Perfect layered over a kurta or shirt for a classic, sophisticated look.",
+    "category": "men",
+    "price": 2199,
+    "sizes": ["M", "L", "XL"],
+    "image": "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&q=80&w=800",
+    "tags": ["Nehru Jacket", "Linen", "Formal"]
+  },
+  {
+    "id": "m3",
+    "name": "Mandarin Collar Khaki Shirt",
+    "description": "Breathable cotton-linen blend casual shirt with modern mandarin collar and short sleeves. Relaxed luxury styling.",
+    "category": "men",
+    "price": 1499,
+    "sizes": ["S", "M", "L", "XL"],
+    "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&q=80&w=800",
+    "tags": ["Shirt", "Linen", "Casual"]
+  },
+  {
+    "id": "k1",
+    "name": "Kids Festive Kurta Pyjama Set",
+    "description": "Soft organic cotton kurta paired with comfortable pyjamas for boys. Skin-friendly fabric decorated with block prints.",
+    "category": "kids",
+    "price": 1299,
+    "sizes": ["2-3 Yrs", "4-5 Yrs", "6-7 Yrs", "8-9 Yrs"],
+    "image": "https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&q=80&w=800",
+    "tags": ["Kids Boy", "Cotton", "Festive"]
+  },
+  {
+    "id": "k2",
+    "name": "Pastel Peplum Lehenga for Girls",
+    "description": "Beautiful organza peplum top paired with a flared lehenga skirt. Soft lining inside to ensure total comfort for your little princess.",
+    "category": "kids",
+    "price": 1999,
+    "sizes": ["3-4 Yrs", "5-6 Yrs", "7-8 Yrs", "9-10 Yrs"],
+    "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=800",
+    "tags": ["Kids Girl", "Lehenga", "Festive"]
+  }
+]

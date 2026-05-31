@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Vivaan Boutiques | Women, Kids & Men Luxury Clothing</title>
+  <meta name="description" content="Shop exclusive collections for Women, Kids, and Men at Vivaan Boutiques. Handpicked luxury designer wear, traditional kurtas, silk sarees, and festival clothing. Easy order via WhatsApp.">
+  
+  <!-- Remix Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Sign-In SDK -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <a href="#" id="logo-link" class="logo-container">
+      <div class="logo-icon">V</div>
+      <div class="logo-text">
+        <span class="logo-title">Vivaan</span>
+        <span class="logo-subtitle">Boutiques</span>
+      </div>
+    </a>
+    
+    <nav>
+      <a href="#" id="nav-storefront" class="active">Storefront</a>
+      <a href="#" id="nav-admin">Admin Panel</a>
+    </nav>
+    
+    <div class="nav-actions">
+      <button class="icon-btn" id="cart-btn" aria-label="Open Shopping Bag">
+        <i class="ri-shopping-bag-3-line"></i>
+        <span class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <main>
+    
+    <!-- 1. Storefront Section -->
+    <div id="storefront-section">
+      <!-- Hero Banner -->
+      <section class="hero">
+        <div class="hero-overlay-shapes"></div>
+        <div class="hero-content">
+          <span class="hero-badge">Newly Expanded Collection</span>
+          <h1>Elegance for <span>Women</span>, <span>Kids</span>, & Now <span>Men</span></h1>
+          <p>Explore a wide range of branded dresses for women, men, and kids — featuring stylish designs, quality fabrics, and trendy collections for every occasion. Shop effortlessly with a single click and upgrade your family’s wardrobe with premium fashion.</p>
+          <a href="#shop-now" class="btn-primary">Explore Collections <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </section>
+
+      <!-- Store Container -->
+      <div class="storefront-container" id="shop-now">
+        
+        <!-- Filters, Search & Sort Row -->
+        <div class="filter-section">
+          <!-- Category Selector -->
+          <div class="category-tabs">
+            <button class="tab-btn active" data-category="all">All Items</button>
+            <button class="tab-btn" data-category="women">Women</button>
+            <button class="tab-btn" data-category="men">Men</button>
+            <button class="tab-btn" data-category="kids">Kids</button>
+          </div>
+          
+          <!-- Search and Sort Selection -->
+          <div class="search-sort-group">
+            <div class="search-input-wrapper">
+              <i class="ri-search-line"></i>
+              <input type="text" id="search-bar" class="search-bar" placeholder="Search kurtas, sarees, kids wear...">
+            </div>
+            
+            <select id="sort-select" class="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Alphabetical (A-Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dynamic Product Listing Grid -->
+        <div class="products-grid" id="products-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 2. Admin Panel Section -->
+    <div id="admin-section" class="admin-section">
+      
+      <div class="admin-header">
+        <div class="admin-title-group">
+          <h2>Admin Management Panel</h2>
+          <p style="color: var(--success); font-weight: bold;"><i class="ri-shield-check-line"></i> Google Authenticated Session</p>
+        </div>
+        <div class="admin-header-actions">
+          <button class="btn-primary" id="export-db-btn" style="padding: 10px 18px; font-size: 11px;">
+            <i class="ri-download-cloud-line"></i> Export Catalog
+          </button>
+          <button class="btn-secondary" style="margin-left: 0; padding: 10px 18px; font-size: 11px; border-color: var(--primary); color: var(--primary);" onclick="document.getElementById('import-db-file').click()">
+            <i class="ri-upload-cloud-line"></i> Import Catalog
+          </button>
+          <input type="file" id="import-db-file" style="display: none;" accept=".json">
+          <button class="btn-secondary" id="reset-db-btn" style="margin-left: 0; padding: 10px 18px; font-size: 11px; border-color: var(--danger); color: var(--danger);">
+            <i class="ri-refresh-line"></i> Restore Presets
+          </button>
+          <button class="btn-secondary" id="logout-admin-btn" style="margin-left: 0; padding: 10px 18px; font-size: 11px; border-color: var(--dark); color: var(--dark);">
+            <i class="ri-logout-box-r-line"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Feedback Banner Alert Container -->
+      <div id="alert-container"></div>
+
+      <!-- Admin Workflow Grid -->
+      <div class="admin-grid">
+        
+        <!-- Left Box: Add Product Form -->
+        <div class="admin-card">
+          <h3>Add New Product</h3>
+          <form id="add-product-form">
+            
+            <div class="form-group">
+              <label for="prod-name">Product Name *</label>
+              <input type="text" id="prod-name" class="form-control" placeholder="e.g. Designer Embroidered Silk Kurta" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="prod-desc">Product Description</label>
+              <textarea id="prod-desc" class="form-control" placeholder="Describe the materials, prints, lining details, drape style..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prod-cat">Category *</label>
+                <select id="prod-cat" class="form-control" required>
+                  <option value="women">Women</option>
+                  <option value="men">Men</option>
+                  <option value="kids">Kids</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="prod-price">Price (₹) *</label>
+                <input type="number" id="prod-price" class="form-control" placeholder="2499" min="0" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Available Sizes *</label>
+              <div class="checkbox-group">
+                <label class="checkbox-label"><input type="checkbox" class="size-checkbox" value="S" checked> S</label>
+                <label class="checkbox-label"><input type="checkbox" class="size-checkbox" value="M" checked> M</label>
+                <label class="checkbox-label"><input type="checkbox" class="size-checkbox" value="L" checked> L</label>
+                <label class="checkbox-label"><input type="checkbox" class="size-checkbox" value="XL"> XL</label>
+                <label class="checkbox-label"><input type="checkbox" class="size-checkbox" value="XXL"> XXL</label>
+                <label class="checkbox-label"><input type="checkbox" class="size-checkbox" value="Free Size"> Free Size</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-tags">Tags (Comma Separated)</label>
+              <input type="text" id="prod-tags" class="form-control" placeholder="Festive, Cotton, Handblock">
+            </div>
+
+            <div class="form-group">
+              <label>Product Image *</label>
+              
+              <!-- File Drag Drop -->
+              <div class="image-upload-area" onclick="document.getElementById('prod-image-file').click()">
+                <i class="ri-image-add-line"></i>
+                <p>Click to browse and upload product photo</p>
+                <input type="file" id="prod-image-file" style="display: none;" accept="image/*">
+              </div>
+              
+              <div style="text-align: center; margin: 10px 0; font-size: 11px; font-weight: 700; color: var(--gray-400);">-- OR --</div>
+              
+              <!-- URL alternative -->
+              <input type="url" id="prod-image-url" class="form-control" placeholder="Paste image URL here (e.g. Unsplash link)">
+              
+              <img id="upload-preview" class="image-upload-preview" src="" alt="Upload Preview">
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; text-align: center; justify-content: center; margin-top: 10px;">
+              <i class="ri-add-circle-line"></i> Add Product to Inventory
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Box: Live Database Catalog List -->
+        <div class="admin-card">
+          <h3>Current Store Inventory</h3>
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product Details</th>
+                  <th>Sizes</th>
+                  <th>Price</th>
+                  <th style="text-align: center;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-table-body">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Shopping Cart Sidebar Drawer -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer" id="cart-drawer">
+      <div class="cart-drawer-header">
+        <h2>Your Shopping Bag <span id="cart-item-count-text">(0 items)</span></h2>
+        <button class="close-drawer-btn" id="close-drawer-btn" aria-label="Close Bag">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      
+      <!-- Scrollable items list -->
+      <div class="cart-items-container" id="cart-items-container">
+        <!-- Rendered via JS -->
+      </div>
+      
+      <!-- Checkout footer -->
+      <div class="cart-drawer-footer">
+        <div class="cart-summary-row">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div class="cart-summary-row" style="font-size: 12px;">
+          <span>Delivery Charges:</span>
+          <span style="color: var(--success); font-weight: 700;">FREE SHIPPING</span>
+        </div>
+        <div class="cart-summary-total">
+          <span>Total Payable:</span>
+          <span id="cart-total">₹0</span>
+        </div>
+        <button class="whatsapp-checkout-btn" id="whatsapp-checkout">
+          <i class="ri-whatsapp-line"></i> Order All via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Product Modal Dialog -->
+  <div class="modal-overlay" id="product-detail-modal">
+    <div class="modal-container">
+      <button class="close-modal-btn" id="close-modal-btn" aria-label="Close detail panel">
+        <i class="ri-close-line"></i>
+      </button>
+      <div id="modal-product-content">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Sign-in Auth Modal Overlay -->
+  <div class="modal-overlay" id="admin-auth-modal">
+    <div class="modal-container" style="max-width: 400px; padding: 40px; text-align: center;">
+      <button class="close-modal-btn" id="close-auth-modal-btn" aria-label="Close auth panel">
+        <i class="ri-close-line"></i>
+      </button>
+      <h3 style="font-family: var(--font-serif); font-size: 24px; color: var(--primary); margin-bottom: 15px;">Admin Verification</h3>
+      <p style="font-size: 13px; color: var(--gray-600); margin-bottom: 25px;">Please sign in with an authorized Google Account to access the store management dashboard.</p>
+      <div style="display: flex; justify-content: center;" id="google-signin-button"></div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 style="font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--accent);">Vivaan Boutiques</h4>
+        <p style="margin-top: 15px; font-size: 13px;">Bringing you a curated collection of branded fashion for Women, Men, and Kids — featuring stylish dresses, premium fabrics, trendy ethnic wear, and everyday fashion designed for elegance, comfort, and confidence.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Follow us on Instagram"><i class="ri-instagram-line"></i></a>
+          <a href="#" aria-label="Like our Facebook page"><i class="ri-facebook-box-line"></i></a>
+          <a href="mailto:vivaanboutiques@gmail.com" aria-label="Send us an Email" title="vivaanboutiques@gmail.com"><i class="ri-mail-line"></i></a>
+        </div>
+        <p style="margin-top: 15px; font-size: 12px; color: var(--accent-light);">
+          <i class="ri-mail-line" style="vertical-align: middle; margin-right: 5px;"></i>
+          <a href="mailto:vivaanboutiques@gmail.com" style="color: inherit; text-decoration: none; font-weight: 600;">vivaanboutiques@gmail.com</a>
+        </p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Our Collections</h4>
+        <ul class="footer-links">
+          <li><a href="#" onclick="event.preventDefault(); document.querySelector('[data-category=women]').click()">Women’s Trends</a></li>
+          <li><a href="#" onclick="event.preventDefault(); document.querySelector('[data-category=men]').click()">Men’s Essentials</a></li>
+          <li><a href="#" onclick="event.preventDefault(); document.querySelector('[data-category=kids]').click()">Kids’ Styles</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>How It Works</h4>
+        <p style="font-size: 13px;">1. Browse products and add items to your shopping bag.<br>2. Select sizes and click "Order via WhatsApp".<br>3. We will immediately confirm product availability and share direct secure UPI payment details.</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      &copy; 2026 <span>Vivaan Boutiques</span>. All Rights Reserved. Crafted for premium fashion styling.
+    </div>
+  </footer>
+
+  <!-- App logic script -->
+  <script src="app.js"></script>
+</body>
+</html>
